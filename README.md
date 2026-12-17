@@ -40,12 +40,18 @@ TARA16/
 ├── docs/
 │   ├── TARA16_architecture.pdf      circuit structure, control word, T-states
 │   ├── TARA16_ISA.pdf               instruction set and formats reference
-│   └── images/                      screenshots used in this README
+│   └── images/                      circuit screenshots used in this README and the PDF
 └── progs/
     ├── INDEX.md                     what each program does and its expected results
     ├── assembly_code/               input programs (.s)
     └── machine_instruction/         output images (_RAM_even.hex, _RAM_odd.hex, .lst)
 ```
+
+## Circuit screenshots
+
+| Instruction decoder | ALU |
+|---|---|
+| ![decoder](docs/images/decoder.png) | ![ALU](docs/images/alu.png) |
 
 ## Related tools
 
@@ -72,15 +78,26 @@ This writes three files to `progs/machine_instruction/`:
 The script stops with a line number if there is an error, such as a branch that is too far or an unknown label.
 
 **3. Load it into the processor**
-1. Open `TARA16.circ` in Logisim-evolution and open the main circuit.
-2. Right-click `ram_even`, choose **Load Image**, and pick `yourprog_RAM_even.hex`.
-3. Right-click `ram_odd`, choose **Load Image**, and pick `yourprog_RAM_odd.hex`.
-4. Press **Ctrl+R** to reset.
-5. Turn on auto-tick (**Ctrl+K**), or step the clock by hand with **Ctrl+T**.
+1. Open `TARA16.circ` in Logisim-evolution.
+2. Click the **Simulate** tab, next to **Design** at the top left.
+3. In the left panel, click the arrow next to `datapath` to expand it, then double-click `memory`.
+4. Right-click each RAM, choose **Load Image**, and pick the matching hex file:
+   - the **left** RAM is `ram_even`, so load `yourprog_RAM_even.hex`
+   - the **right** RAM is `ram_odd`, so load `yourprog_RAM_odd.hex`
+5. Go back to the `datapath` view and press **Ctrl+R** to reset.
+6. Turn on auto-tick with **Ctrl+K**, or step the clock by hand with **Ctrl+T**. To speed up or slow down auto-tick, change the **Auto-Tick Frequency** under the **Simulate** menu at the top.
 
 **4. Read the result**
 - The CPU stops at `HLT`. Check the register values and the RAM contents.
 - Compare with `progs/INDEX.md` for the bundled programs, or with the TARA CPU simulator for your own.
+
+**Example: `fibonacci` after it halts.** R0 = `0037` (55) and R1 = `0059` (89), as listed in `progs/INDEX.md`. The registers are shown on the right of the circuit.
+
+![datapath after running fibonacci](docs/images/datapath_after_fibonacci.png)
+
+The two RAMs after loading the program (left is `ram_even`, right is `ram_odd`):
+
+![memory with the fibonacci program loaded](docs/images/memory.png)
 
 **Tips**
 - Swapping the two files scrambles every instruction. Even goes in `ram_even` and odd goes in `ram_odd`.
