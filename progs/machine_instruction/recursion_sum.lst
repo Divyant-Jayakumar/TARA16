@@ -1,0 +1,19 @@
+addr  words           line  source
+0000  1f00               2  LIL R7, 0
+0002  2702               3  LIH R7, 2           ; stack pointer = 0x0200
+0004  180a               4  LIL R0, 10
+0006  b801               5  CALL sum
+0008  0800               6  HLT                 ; R0 = 55
+000A  a007               8  BZ R0, .base
+000C  ce00               9  PUSH R6
+000E  c800              10  PUSH R0
+0010  58ff              11  ADDI R0, -1
+0012  bffb              12  CALL sum
+0014  d100              13  POP R1              ; n
+0016  4804              14  ADD R0, R0, R1
+0018  d600              15  POP R6
+001A  c000              17  RET
+
+symbols
+  sum                      0x000A
+  .base                    0x001A

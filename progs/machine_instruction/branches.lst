@@ -1,0 +1,23 @@
+addr  words           line  source
+0000  1900               3  LIL R1, 0           ; zero
+0002  1a05               4  LIL R2, 5           ; positive
+0004  1b00               5  LIL R3, 0
+0006  5bfd               6  ADDI R3, -3         ; negative (0xFFFD)
+0008  a101               7  BZ R1, .a           ; taken
+000A  1cee               8  LIL R4, 0xEE        ; skipped, R4 stays 0
+000C  a201              10  BZ R2, .b           ; not taken
+000E  1d01              11  LIL R5, 1           ; runs
+0010  ab01              13  BN R3, .c           ; taken
+0012  1eee              14  LIL R6, 0xEE        ; skipped, R6 stays 0
+0014  aa01              16  BN R2, .d           ; not taken (positive)
+0016  1f02              17  LIL R7, 2           ; runs
+0018  a901              19  BN R1, .e           ; not taken (zero is not negative)
+001A  1803              20  LIL R0, 3           ; runs
+001C  0800              22  HLT
+
+symbols
+  .a                       0x000C
+  .b                       0x0010
+  .c                       0x0014
+  .d                       0x0018
+  .e                       0x001C

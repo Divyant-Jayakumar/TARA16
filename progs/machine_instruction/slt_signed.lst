@@ -1,0 +1,14 @@
+addr  words           line  source
+0000  1900               2  LIL R1, 0
+0002  59ff               3  ADDI R1, -1         ; R1 = 0xFFFF = -1
+0004  1a01               4  LIL R2, 1
+0006  9b28               5  SLT R3, R1, R2      ; -1 < 1            -> 1
+0008  9c44               6  SLT R4, R2, R1      ; 1 < -1            -> 0
+000A  9d24               7  SLT R5, R1, R1      ; -1 < -1           -> 0
+000C  1e00               8  LIL R6, 0
+000E  2680               9  LIH R6, 0x80        ; R6 = 0x8000
+0010  98c8              10  SLT R0, R6, R2      ; most negative < 1 -> 1
+0012  9f58              11  SLT R7, R2, R6      ; 1 < most negative -> 0
+0014  0800              12  HLT
+
+symbols

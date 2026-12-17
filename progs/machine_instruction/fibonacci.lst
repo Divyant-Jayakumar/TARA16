@@ -1,0 +1,28 @@
+addr  words           line  source
+0000  1ffe               9  LIL R7, 254         ; &__stack_top = 0x5FE
+0002  2705              10  LIH R7, 5
+0004  b80e              12  CALL __init
+0006  0800              13  HLT
+0008  cb00              15  PUSH R3
+000A  1b00              16  LIL R3, 0
+000C  1901              17  LIL R1, 1
+000E  1a0a              18  LIL R2, 10
+0010  a205              20  BZ R2, .Lbrk1
+0012  4864              21  ADD R0, R3, R1
+0014  1320              22  MOV R3, R1
+0016  1100              23  MOV R1, R0
+0018  5aff              24  ADDI R2, -1
+001A  b7fa              25  JMP .T3
+001C  1060              27  MOV R0, R3
+001E  d300              29  POP R3
+0020  c000              30  RET
+0022  b7f2              34  JMP main
+
+symbols
+  _start                   0x0000
+  __crt0_call              0x0004
+  main                     0x0008
+  .T3                      0x0010
+  .Lbrk1                   0x001C
+  .Lret.main               0x001E
+  __init                   0x0022

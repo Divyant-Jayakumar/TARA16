@@ -1,0 +1,12 @@
+addr  words           line  source
+0000  1800               2  LIL R0, 0           ; total
+0002  190a               3  LIL R1, 10          ; counter
+0004  a103               5  BZ R1, .done
+0006  4804               6  ADD R0, R0, R1
+0008  59ff               7  ADDI R1, -1
+000A  b7fc               8  JMP .loop
+000C  0800              10  HLT                 ; R0 = 55
+
+symbols
+  .loop                    0x0004
+  .done                    0x000C

@@ -1,0 +1,20 @@
+addr  words           line  source
+0000  1900               2  LIL R1, 0
+0002  2101               3  LIH R1, 1           ; start = 0x0100
+0004  1a0a               4  LIL R2, 10
+0006  4a28               5  ADD R2, R1, R2      ; end = 0x010A
+0008  9b28               7  SLT R3, R1, R2
+000A  a307               8  BZ R3, .done
+000C  3c20               9  LDB R4, [R1 + 0]
+000E  3d40              10  LDB R5, [R2 + 0]
+0010  4520              11  STB R5, [R1 + 0]
+0012  4440              12  STB R4, [R2 + 0]
+0014  5901              13  ADDI R1, 1
+0016  5aff              14  ADDI R2, -1
+0018  b7f7              15  JMP .loop
+001A  0800              17  HLT                 ; "TARA16 CPU!" becomes "!UPC 61ARAT"
+0100  5441 5241 3136 2043   20  .ascii "TARA16 CPU!"
+
+symbols
+  .loop                    0x0008
+  .done                    0x001A

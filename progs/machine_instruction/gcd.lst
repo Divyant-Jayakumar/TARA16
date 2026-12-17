@@ -1,0 +1,20 @@
+addr  words           line  source
+0000  192f               2  LIL R1, 0x2F
+0002  2104               3  LIH R1, 0x04        ; a = 1071
+0004  1ace               4  LIL R2, 0xCE
+0006  2201               5  LIH R2, 0x01        ; b = 462
+0008  5328               7  SUB R3, R1, R2
+000A  a306               8  BZ R3, .done        ; a == b
+000C  9c28               9  SLT R4, R1, R2
+000E  a402              10  BZ R4, .agtb        ; a > b
+0010  5244              11  SUB R2, R2, R1      ; b = b - a
+0012  b7fa              12  JMP .loop
+0014  5128              14  SUB R1, R1, R2      ; a = a - b
+0016  b7f8              15  JMP .loop
+0018  1020              17  MOV R0, R1          ; R0 = 21
+001A  0800              18  HLT
+
+symbols
+  .loop                    0x0008
+  .agtb                    0x0014
+  .done                    0x0018

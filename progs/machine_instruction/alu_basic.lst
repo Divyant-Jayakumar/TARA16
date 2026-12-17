@@ -1,0 +1,13 @@
+addr  words           line  source
+0000  19ff               2  LIL R1, 0xFF
+0002  217f               3  LIH R1, 0x7F        ; R1 = 0x7FFF (largest positive number)
+0004  1a01               4  LIL R2, 1
+0006  4b28               5  ADD R3, R1, R2      ; 0x7FFF + 1 wraps to 0x8000
+0008  5444               6  SUB R4, R2, R1      ; 1 - 0x7FFF = 0x8002
+000A  6d2c               7  AND R5, R1, R3      ; 0x7FFF & 0x8000 = 0
+000C  762c               8  OR  R6, R1, R3      ; 0xFFFF
+000E  7838               9  XOR R0, R1, R6      ; 0x7FFF ^ 0xFFFF = 0x8000
+0010  8740              10  NOT R7, R2          ; ~1 = 0xFFFE
+0012  0800              11  HLT
+
+symbols

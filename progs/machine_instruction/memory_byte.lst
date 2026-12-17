@@ -1,0 +1,16 @@
+addr  words           line  source
+0000  1980               2  LIL R1, 0x80
+0002  1aff               3  LIL R2, 0xFF
+0004  22ff               4  LIH R2, 0xFF
+0006  3220               5  STW R2, [R1 + 0]    ; mem[0x80..0x81] = FF FF
+0008  1b12               6  LIL R3, 0x12
+000A  4321               7  STB R3, [R1 + 1]    ; odd address: only the low byte changes -> FF 12
+000C  2c20               8  LDW R4, [R1 + 0]    ; 0xFF12
+000E  4322               9  STB R3, [R1 + 2]    ; even address 0x82 (was 00 00) -> 12 00
+0010  2d22              10  LDW R5, [R1 + 2]    ; 0x1200
+0012  3e21              11  LDB R6, [R1 + 1]    ; 0x0012
+0014  3f22              12  LDB R7, [R1 + 2]    ; 0x0012
+0016  2821              13  LDW R0, [R1 + 1]    ; word at the odd address 0x81: 12 12 -> 0x1212
+0018  0800              14  HLT
+
+symbols

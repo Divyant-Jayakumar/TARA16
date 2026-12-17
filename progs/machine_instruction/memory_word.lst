@@ -1,0 +1,17 @@
+addr  words           line  source
+0000  1980               3  LIL R1, 0x80        ; base address
+0002  1acd               4  LIL R2, 0xCD
+0004  22ab               5  LIH R2, 0xAB        ; R2 = 0xABCD
+0006  3220               6  STW R2, [R1 + 0]
+0008  1b34               7  LIL R3, 0x34
+000A  2312               8  LIH R3, 0x12        ; R3 = 0x1234
+000C  3322               9  STW R3, [R1 + 2]
+000E  333e              10  STW R3, [R1 + 30]   ; largest offset (off5 = 30)
+0010  2c20              11  LDW R4, [R1 + 0]
+0012  2d22              12  LDW R5, [R1 + 2]
+0014  2e3e              13  LDW R6, [R1 + 30]
+0016  3820              14  LDB R0, [R1 + 0]    ; 0xAB: high byte is at the lower address
+0018  3f21              15  LDB R7, [R1 + 1]    ; 0xCD
+001A  0800              16  HLT
+
+symbols

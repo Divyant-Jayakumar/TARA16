@@ -1,0 +1,18 @@
+addr  words           line  source
+0000  1934               2  LIL R1, 0x34
+0002  2112               3  LIH R1, 0x12        ; R1 = 0x1234
+0004  1220               4  MOV R2, R1
+0006  8a04               5  SHL R2, 4           ; 0x2340
+0008  1320               6  MOV R3, R1
+000A  9304               7  SHR R3, 4           ; 0x0123
+000C  1420               8  MOV R4, R1
+000E  8c0f               9  SHL R4, 15          ; only the lowest bit reaches the top: 0x0000
+0010  1d80              10  LIL R5, 0x80
+0012  2580              11  LIH R5, 0x80        ; 0x8080
+0014  9507              12  SHR R5, 7           ; logical shift (no sign copy): 0x0101
+0016  1ec8              13  LIL R6, 200         ; zero-extended: 0x00C8
+0018  1805              14  LIL R0, 5
+001A  58f6              15  ADDI R0, -10        ; 5 - 10 = 0xFFFB
+001C  0800              16  HLT
+
+symbols

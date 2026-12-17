@@ -1,0 +1,18 @@
+addr  words           line  source
+0000  1f00               3  LIL R7, 0
+0002  2702               4  LIH R7, 2           ; stack pointer = 0x0200
+0004  1801               5  LIL R0, 1
+0006  b801               6  CALL outer
+0008  0800               7  HLT
+000A  ce00               9  PUSH R6
+000C  5801              10  ADDI R0, 1
+000E  b803              11  CALL inner
+0010  5864              12  ADDI R0, 100
+0012  d600              13  POP R6
+0014  c000              14  RET
+0016  580a              16  ADDI R0, 10
+0018  c000              17  RET                 ; R0 = 1 + 1 + 10 + 100 = 112
+
+symbols
+  outer                    0x000A
+  inner                    0x0016

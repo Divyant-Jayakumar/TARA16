@@ -1,0 +1,13 @@
+addr  words           line  source
+0000  197b               2  LIL R1, 123
+0002  1a2d               3  LIL R2, 45
+0004  1800               4  LIL R0, 0
+0006  a203               6  BZ R2, .done
+0008  4804               7  ADD R0, R0, R1
+000A  5aff               8  ADDI R2, -1
+000C  b7fc               9  JMP .loop
+000E  0800              11  HLT                 ; R0 = 5535 = 0x159F
+
+symbols
+  .loop                    0x0006
+  .done                    0x000E

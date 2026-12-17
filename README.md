@@ -92,7 +92,13 @@ The script stops with a line number if there is an error, such as a branch that 
 ```
 python3 microcode/microcode_gen.py
 ```
-This rebuilds `control_rom.hex` from the symbolic definition of each instruction and runs its consistency checks, for example that no step selects two bus sources and that every instruction ends with a step reset or halt. Load the result into the control ROM in Logisim the same way as a RAM image.
+This rebuilds `microcode/control_rom.hex` from a symbolic description of every instruction (one entry per timing step) and runs consistency checks: every opcode starts with the common fetch and ends with a step reset or halt, and every word fits in 18 bits. To confirm it matches the ROM stored in the circuit:
+
+```
+python3 microcode/microcode_gen.py --check-circuit TARA16.circ
+```
+
+The ROM is loaded into the control ROM in Logisim the same way as a RAM image.
 
 ## Test programs
 

@@ -1,0 +1,28 @@
+addr  words           line  source
+0000  1900               2  LIL R1, 0
+0002  2101               3  LIH R1, 1           ; base = 0x0100
+0004  1a07               4  LIL R2, 7           ; passes
+0006  a20e               6  BZ R2, .done
+0008  1320               7  MOV R3, R1          ; pointer
+000A  1440               8  MOV R4, R2          ; compares left in this pass
+000C  a409              10  BZ R4, .next
+000E  2d60              11  LDW R5, [R3 + 0]
+0010  2e62              12  LDW R6, [R3 + 2]
+0012  98d4              13  SLT R0, R6, R5      ; next < current ?
+0014  a002              14  BZ R0, .noswap
+0016  3660              15  STW R6, [R3 + 0]
+0018  3562              16  STW R5, [R3 + 2]
+001A  5b02              18  ADDI R3, 2
+001C  5cff              19  ADDI R4, -1
+001E  b7f6              20  JMP .inner
+0020  5aff              22  ADDI R2, -1
+0022  b7f1              23  JMP .outer
+0024  0800              25  HLT                 ; sorted: -8 -3 0 1 2 5 7 9
+0100  0005 fffd 0009 0000   28  .word 5, -3, 9, 0, -8, 7, 2, 1
+
+symbols
+  .outer                   0x0006
+  .inner                   0x000C
+  .noswap                  0x001A
+  .next                    0x0020
+  .done                    0x0024

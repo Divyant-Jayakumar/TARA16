@@ -1,0 +1,22 @@
+addr  words           line  source
+0000  1f00               2  LIL R7, 0
+0002  2702               3  LIH R7, 2           ; stack pointer = 0x0200
+0004  190b               4  LIL R1, 11
+0006  1a16               5  LIL R2, 22
+0008  1b21               6  LIL R3, 33
+000A  1c2c               7  LIL R4, 44
+000C  c900               8  PUSH R1
+000E  ca00               9  PUSH R2
+0010  cb00              10  PUSH R3
+0012  cc00              11  PUSH R4
+0014  1900              12  LIL R1, 0           ; wipe the registers
+0016  1a00              13  LIL R2, 0
+0018  1b00              14  LIL R3, 0
+001A  1c00              15  LIL R4, 0
+001C  d500              16  POP R5              ; 44
+001E  d600              17  POP R6              ; 33
+0020  d000              18  POP R0              ; 22
+0022  d100              19  POP R1              ; 11
+0024  0800              20  HLT                 ; R7 is back at 0x0200; mem[0x1F8..0x1FF] = 11 22 33 44
+
+symbols
